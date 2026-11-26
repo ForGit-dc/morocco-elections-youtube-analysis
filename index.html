@@ -34,18 +34,6 @@
   --zw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24.0%209.2%20L28.3%2013.5%20L34.5%2013.5%20L34.5%2019.7%20L38.8%2024.0%20L34.5%2028.3%20L34.5%2034.5%20L28.3%2034.5%20L24.0%2038.8%20L19.7%2034.5%20L13.5%2034.5%20L13.5%2028.3%20L9.2%2024.0%20L13.5%2019.7%20L13.5%2013.5%20L19.7%2013.5Z%22/%3E%3Cpath%20d%3D%22M26.1%2018.9%20L29.1%2021.9%20L29.1%2026.1%20L26.1%2029.1%20L21.9%2029.1%20L18.9%2026.1%20L18.9%2021.9%20L21.9%2018.9Z%22/%3E%3Cpath%20d%3D%22M24.0%209.2L24%200M24.0%2038.8L24%2048M9.2%2024.0L0%2024M38.8%2024.0L48%2024M34.5%2013.5L48%200M13.5%2013.5L0%200M34.5%2034.5L48%2048M13.5%2034.5L0%2048%22/%3E%3C/svg%3E");
   --zf:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24.0%209.2%20L28.3%2013.5%20L34.5%2013.5%20L34.5%2019.7%20L38.8%2024.0%20L34.5%2028.3%20L34.5%2034.5%20L28.3%2034.5%20L24.0%2038.8%20L19.7%2034.5%20L13.5%2034.5%20L13.5%2028.3%20L9.2%2024.0%20L13.5%2019.7%20L13.5%2013.5%20L19.7%2013.5Z%22/%3E%3Cpath%20d%3D%22M26.1%2018.9%20L29.1%2021.9%20L29.1%2026.1%20L26.1%2029.1%20L21.9%2029.1%20L18.9%2026.1%20L18.9%2021.9%20L21.9%2018.9Z%22/%3E%3Cpath%20d%3D%22M24.0%209.2L24%200M24.0%2038.8L24%2048M9.2%2024.0L0%2024M38.8%2024.0L48%2024M34.5%2013.5L48%200M13.5%2013.5L0%200M34.5%2034.5L48%2048M13.5%2034.5L0%2048%22/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#0e0e0e; --card:#161616; --ink:#f2f2f2; --ink2:#d0d0d0; --muted:#9a9a9a;
-    --rule:#f2f2f2; --rule2:#4a4a4a; --hair:#2a2a2a;
-    --red:#e5433d; --green:#2fae6c; --ochre:#e5b23a;
-    --on-ink:#0e0e0e;
-    --accent:#e5433d; --accent-soft:#3d1c1b; --hl:#5a4a12;
-    --rni:#f2f2f2; --pam:#e5433d; --pjd:#2fae6c; --ist:#e5b23a; --neutral:#8a8a8a; --line:#f2f2f2;
-    --good:#3fbf7f; --bad:#ef6b62;
-  }
-}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --paper:#0e0e0e; --card:#161616; --ink:#f2f2f2; --ink2:#d0d0d0; --muted:#9a9a9a;
@@ -1319,7 +1307,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
 
 /* thème et langue */
 const btn = $("#themeBtn"), lbtn = $("#langBtn");
-function curDark(){ const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function curDark(){ const t = document.documentElement.dataset.theme; return t === "dark"; }
 function setBtn(){
   btn.textContent = curDark() ? tr("Mode clair", "الوضع الفاتح") : tr("Mode sombre", "الوضع الداكن");
   lbtn.textContent = tr("العربية", "Français"); lbtn.lang = tr("ar", "fr");
